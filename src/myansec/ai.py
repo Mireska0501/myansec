@@ -4,7 +4,7 @@ One small OpenAI-compatible client (stdlib urllib only) talks to either
 provider:
 
 - Gemini — base https://generativelanguage.googleapis.com/v1beta/openai/
-  default model gemini-3.8-flash, key from GEMINI_API_KEY only.
+  default model gemini-3.5-flash-lite, key from GEMINI_API_KEY only.
 - DeepSeek — base https://api.deepseek.com
   default model deepseek-flash, key from DEEPSEEK_API_KEY only.
 
@@ -23,7 +23,7 @@ import urllib.request
 PROVIDERS = {
     "gemini": {
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "model": "gemini-3.8-flash",
+        "model": "gemini-3.5-flash-lite",
         "env_key": "GEMINI_API_KEY",
     },
     "deepseek": {
