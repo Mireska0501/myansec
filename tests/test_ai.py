@@ -50,7 +50,7 @@ def test_gemini_preferred_when_both_keys_set(monkeypatch):
     name, base, model, _key = ai.resolve_provider()
     assert name == "gemini"
     assert base == "https://generativelanguage.googleapis.com/v1beta/openai/"
-    assert model == "gemini-3.8-flash"
+    assert model == "gemini-3.5-flash-lite"
 
 
 def test_deepseek_used_when_only_its_key_set(monkeypatch):
