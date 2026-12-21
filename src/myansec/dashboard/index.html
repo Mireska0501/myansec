@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyanSec — မြန်မာဘာသာ လုံခြုံရေး စကင်နာ</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🛡 MyanSec</h1>
+  <p class="subtitle">မြန်မာဘာသာ လုံခြုံရေး စကင်နာ — rule-based scanner (SAMPLE data မဟုတ်၊ သင့်ကုဒ်ကို စစ်ဆေးသည်)</p>
+  <nav>
+    <button data-view="dashboard" class="active">ဒက်ရှ်ဘုတ်</button>
+    <button data-view="scans">စကင်များ</button>
+    <button data-view="findings">တွေ့ရှိချက်များ</button>
+    <button data-view="webcheck">ဝဘ်စစ်ဆေးမှု</button>
+    <button data-view="settings">ဆက်တင်များ</button>
+  </nav>
+</header>
+<main>
+  <section id="view-dashboard" class="view">
+    <h2>ဒက်ရှ်ဘုတ်</h2>
+    <div id="stats" class="cards"></div>
+    <h3>နောက်ဆုံး စကင်များ</h3>
+    <div id="latest-scans"></div>
+    <h3>စကင်အသစ်</h3>
+    <form id="scan-form">
+      <input id="scan-path" type="text" placeholder="/path/to/project (သို့မဟုတ်) ဖိုင်" required>
+      <label><input id="scan-generate" type="checkbox"> AI ရှင်းလင်းချက် ထုတ်ပေးပါ (--generate)</label>
+      <button type="submit">စကင်ဖတ်ပါ</button>
+    </form>
+    <p id="scan-result"></p>
+  </section>
+
+  <section id="view-scans" class="view hidden">
+    <h2>စကင်များ</h2>
+    <table><thead><tr><th>#</th><th>ပစ်မှတ်</th><th>အမျိုးအစား</th><th>တွေ့ရှိချက်</th><th>ရက်စွဲ</th></tr></thead>
+    <tbody id="scans-body"></tbody></table>
+  </section>
+
+  <section id="view-findings" class="view hidden">
+    <h2>တွေ့ရှိချက်များ</h2>
+    <div class="filters">
+      <label>ပြင်းထန်မှု:
+        <select id="filter-severity">
+          <option value="">အားလုံး</option>
+          <option value="critical">critical</option>
+          <option value="high">high</option>
+          <option value="medium">medium</option>
+          <option value="low">low</option>
+        </select>
+      </label>
+      <label>အခြေအနေ:
+        <select id="filter-status">
+          <option value="">အားလုံး</option>
+          <option value="open">open</option>
+          <option value="fixed">fixed</option>
+          <option value="ignored">ignored</option>
+        </select>
+      </label>
+    </div>
+    <table><thead><tr><th>ID</th><th>ပြင်းထန်မှု</th><th>ခေါင်းစဉ်</th><th>ဖိုင်</th><th>အခြေအနေ</th></tr></thead>
+    <tbody id="findings-body"></tbody></table>
+  </section>
+
+  <section id="view-detail" class="view hidden">
+    <h2>တွေ့ရှိချက် အသေးစိတ်</h2>
+    <div id="detail"></div>
+    <p><button id="back-to-findings">← တွေ့ရှိချက်များသို့ ပြန်သွားပါ</button></p>
+  </section>
+
+  <section id="view-webcheck" class="view hidden">
+    <h2>ဝဘ်စစ်ဆေးမှု</h2>
+    <p>ကိုယ်ပိုင်ဆိုင်သော (သို့မဟုတ် စစ်ဆေးခွင့်ရသော) URL ကိုသာ စစ်ဆေးပါ။</p>
+    <form id="webcheck-form">
+      <input id="webcheck-url" type="url" placeholder="https://example.com" required>
+      <button type="submit">စစ်ဆေးပါ</button>
+    </form>
+    <p id="webcheck-result"></p>
+    <div id="webcheck-findings"></div>
+  </section>
+
+  <section id="view-settings" class="view hidden">
+    <h2>ဆက်တင်များ</h2>
+    <div id="settings-body"></div>
+    <p>API key တွေကို environment variable (GEMINI_API_KEY / DEEPSEEK_API_KEY) နဲ့သာ ပေးပါ။ Key ကို ဒီစာမျက်နှာမှာ လုံးဝမပြသပါ။</p>
+  </section>
+</main>
+<footer>
+  <p>MyanSec v0.1.0 — rule-based scanner ဖြစ်ပါတယ်။ Full penetration test အစားထိုး မဟုတ်ပါ။ ခွင့်ပြုချက်ရထားတဲ့ ကုဒ်နဲ့ ပစ်မှတ်ကိုသာ စစ်ဆေးပါ။</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
