@@ -1,0 +1,262 @@
+[
+  {
+    "confidence": "high",
+    "cwe": "CWE-89",
+    "fix_en": "cursor.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))",
+    "id": "MS-SQLI-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "SQL Injection (string-built query)",
+    "patterns": [
+      "(execute|executemany)\\s*\\([^)]*(\\+|%\\s*\\(|\\.format\\(|f[\"'])",
+      "f[\"']\\s*SELECT\\b",
+      "[\"']SELECT\\b[^\"']*[\"']\\s*\\+"
+    ],
+    "remediation_my": "Parameterized query (placeholder) သုံးပါ။ အသုံးပြုသူထည့်သွင်းမှုကို SQL စာသားထဲ တိုက်ရိုက်မထည့်ပါနဲ့။",
+    "risk_my": "အသုံးပြုသူထည့်သွင်းတဲ့စာသားကို SQL မေးခွန်းထဲမှာ တိုက်ရိုက်ထည့်ထားတဲ့အတွက် တိုက်ခိုက်သူဟာ ဒေတာဘေ့စ်က အချက်အလက်တွေကို ခိုးယူတာ၊ ဖျက်တာ၊ ဒါမှမဟုတ် အကောင့်ဝင်ခွင့်ကို ခိုးယူနိုင်ပါတယ်။",
+    "severity": "high",
+    "title_my": "SQL Injection — ဒေတာဘေ့စ် မေးခွန်း ထည့်သွင်းတိုက်ခိုက်မှု"
+  },
+  {
+    "confidence": "high",
+    "cwe": "CWE-79",
+    "fix_en": "el.textContent = userInput; // never el.innerHTML = userInput;",
+    "id": "MS-XSS-001",
+    "languages": [
+      "javascript"
+    ],
+    "name_en": "Cross-Site Scripting (XSS) via innerHTML / document.write",
+    "patterns": [
+      "\\.innerHTML\\s*=",
+      "document\\.write\\s*\\(",
+      "\\.insertAdjacentHTML\\s*\\(",
+      "dangerouslySetInnerHTML"
+    ],
+    "remediation_my": "textContent သုံးပါ၊ ဒါမှမဟုတ် HTML escape လုပ်ပါ။ innerHTML ကို အသုံးပြုသူထည့်သွင်းမှုနဲ့ တွဲမသုံးပါနဲ့။",
+    "risk_my": "အသုံးပြုသူထည့်သွင်းမှုကို innerHTML နဲ့ တိုက်ရိုက်ပြတဲ့အတွက် တိုက်ခိုက်သူဟာ အခြားအသုံးပြုသူရဲ့ browser မှာ JavaScript အကောင်အထည်ဖော်ပြီး session cookie ခိုးယူနိုင်ပါတယ်။",
+    "severity": "high",
+    "title_my": "Cross-Site Scripting (XSS) — ဝဘ်စာမျက်နှာထဲ script ထည့်သွင်းမှု"
+  },
+  {
+    "confidence": "high",
+    "cwe": "CWE-798",
+    "fix_en": "api_key = os.environ[\"API_KEY\"]  # never hardcode the value",
+    "id": "MS-SECRET-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "Hardcoded secret (API key / password / token)",
+    "patterns": [
+      "(api[_-]?key|apikey|apiKey|password|passwd|secret|token|aws_secret_access_key)\\s*=\\s*[\"'][A-Za-z0-9_\\-./]{4,}[\"']",
+      "(api[_-]?key|apikey|apiKey|password|secret|token)\\s*:\\s*[\"'][A-Za-z0-9_\\-./]{4,}[\"']"
+    ],
+    "remediation_my": "Environment variable ဒါမှမဟုတ် secrets manager သုံးပါ။ ကုဒ်ထဲ လျှို့ဝှက်ချက် လုံးဝမရေးပါနဲ့။ ပေါက်ကြားပြီးသား key ရှိရင် ချက်ချင်း revoke လုပ်ပြီး အသစ်ထုတ်ပါ။",
+    "risk_my": "API key ဒါမှမဟုတ် စကားဝှက်ကို ကုဒ်ထဲ တိုက်ရိုက်ရေးထားရင် git history ထဲ ပါသွားပြီး ပေါက်ကြားနိုင်ပါတယ်။ ပေါက်ကြားပြီးရင် တိုက်ခိုက်သူဟာ အဲဒီ key နဲ့ ဝန်ဆောင်မှုကို အသုံးပြုနိုင်ပါတယ်။",
+    "severity": "high",
+    "title_my": "ကုဒ်ထဲမှာ လျှို့ဝှက်ချက် (secret) တိုက်ရိုက်ရေးထားခြင်း"
+  },
+  {
+    "confidence": "high",
+    "cwe": "CWE-327",
+    "fix_en": "hashlib.sha256(data.encode()).hexdigest()",
+    "id": "MS-CRYPTO-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "Weak cryptography (MD5 / SHA1 / DES)",
+    "patterns": [
+      "hashlib\\.(md5|sha1)\\s*\\(",
+      "createHash\\s*\\(\\s*[\"'](md5|sha1)[\"']",
+      "CryptoJS\\.(MD5|SHA1)\\s*\\(",
+      "\\bDES\\b\\s*\\.",
+      "ssl\\._create_unverified_context\\s*\\("
+    ],
+    "remediation_my": "SHA-256 ဒါမှမဟုတ် ပိုကောင်းတဲ့ AES-GCM သုံးပါ။ Hash အတွက် SHA-256၊ encryption အတွက် AES-GCM ကို သုံးပါ။",
+    "risk_my": "MD5 နဲ့ SHA1 ဟာ ပျက်စီးနေတဲ့ hash တွေဖြစ်ပြီး တိုက်ခိုက်သူဟာ အလွယ်တကူ ကွဲပြားတဲ့ မက်ဆေ့ချ်ကို တူညီတဲ့ hash နဲ့ ဖန်တီးနိုင်ပါတယ်။ DES ကလည်း key တိုလွန်းလို့ brute-force လုပ်လို့ရပါတယ်။",
+    "severity": "medium",
+    "title_my": "အားနည်းတဲ့ encryption / hash (MD5, SHA1, DES)"
+  },
+  {
+    "confidence": "high",
+    "cwe": "CWE-502",
+    "fix_en": "data = yaml.safe_load(f)  # or json.loads(text)",
+    "id": "MS-DESER-001",
+    "languages": [
+      "python"
+    ],
+    "name_en": "Unsafe deserialization (pickle / yaml.load)",
+    "patterns": [
+      "pickle\\.(loads?|Unpickler)\\s*\\(",
+      "yaml\\.load\\s*\\(",
+      "marshal\\.(loads?|load)\\s*\\("
+    ],
+    "remediation_my": "yaml.safe_load သုံးပါ။ pickle ကို ယုံကြည်ရတဲ့ ဒေတာအတွက်သာ သုံးပါ၊ ဒါမှမဟုတ် JSON လိုမျိုး လုံခြုံတဲ့ format သုံးပါ။",
+    "risk_my": "ယုံကြည်လို့မရတဲ့ ဒေတာကို pickle.loads ဒါမှမဟုတ် yaml.load နဲ့ ဖွင့်ရင် တိုက်ခိုက်သူဟာ server မှာ ကုဒ်အကောင်အထည်ဖော်နိုင်ပါတယ်။",
+    "severity": "high",
+    "title_my": "အန္တရာယ်ရှိတဲ့ deserialization (pickle / yaml.load)"
+  },
+  {
+    "confidence": "high",
+    "cwe": "CWE-94",
+    "fix_en": "import ast\nvalue = ast.literal_eval(user_input)  # safe for literals only",
+    "id": "MS-EVAL-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "Code execution via eval / exec",
+    "patterns": [
+      "(^|[^\\w.])eval\\s*\\(",
+      "(^|[^\\w.])exec\\s*\\(",
+      "new\\s+Function\\s*\\("
+    ],
+    "remediation_my": "eval/exec မသုံးပါနဲ့။ လိုအပ်ရင် ast.literal_eval လိုမျိုး လုံခြုံတဲ့နည်းသုံးပါ။",
+    "risk_my": "eval ဒါမှမဟုတ် exec ထဲ အသုံးပြုသူထည့်သွင်းမှုကို ထည့်ရင် တိုက်ခိုက်သူဟာ ဘယ် Python/JavaScript ကုဒ်မဆို run နိုင်ပါတယ်။",
+    "severity": "high",
+    "title_my": "eval / exec နဲ့ ကုဒ်အကောင်အထည်ဖော်မှု"
+  },
+  {
+    "confidence": "medium",
+    "cwe": "CWE-22",
+    "fix_en": "p = (BASE / filename).resolve()\nassert p.is_relative_to(BASE.resolve())",
+    "id": "MS-PATH-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "Path traversal (user-controlled file path)",
+    "patterns": [
+      "open\\s*\\([^)]*\\+",
+      "os\\.path\\.join\\s*\\([^)]*\\+",
+      "send_file\\s*\\(",
+      "fs\\.readFile\\s*\\([^)]*\\+"
+    ],
+    "remediation_my": "ဖိုင်အမည်ကို allowlist နဲ့ စစ်ပါ။ ခွင့်ပြုထားတဲ့ folder အတွင်းမှာပဲ ရှိကြောင်း realpath နဲ့ သေချာအောင် စစ်ဆေးပါ။",
+    "risk_my": "အသုံးပြုသူထည့်သွင်းတဲ့ ဖိုင်အမည်ကို စစ်ဆေးမထားတဲ့အတွက် တိုက်ခိုက်သူဟာ ../ သုံးပြီး ခွင့်ပြုထားတဲ့ folder အပြင်က ဖိုင်တွေကို ဖတ်နိုင်ပါတယ်။",
+    "severity": "medium",
+    "title_my": "Path Traversal — ဖိုင်လမ်းကြောင်း ထွက်ပြေးမှု"
+  },
+  {
+    "confidence": "high",
+    "cwe": "CWE-78",
+    "fix_en": "subprocess.run([\"ping\", \"-c\", \"1\", host], shell=False, check=True)",
+    "id": "MS-CMDI-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "Command injection (os.system / shell=True)",
+    "patterns": [
+      "os\\.system\\s*\\(",
+      "os\\.popen\\s*\\(",
+      "subprocess\\.(call|run|Popen|check_output)\\s*\\([^)]*shell\\s*=\\s*True",
+      "child_process\\.exec\\s*\\("
+    ],
+    "remediation_my": "shell=True မသုံးပါနဲ့။ argument list နဲ့ subprocess.run သုံးပါ။",
+    "risk_my": "အသုံးပြုသူထည့်သွင်းမှုကို shell အမိန့်ထဲ တိုက်ရိုက်ထည့်တဲ့အတွက် တိုက်ခိုက်သူဟာ server မှာ ဘယ် command မဆို run နိုင်ပါတယ်။",
+    "severity": "high",
+    "title_my": "Command Injection — စနစ်အမိန့် ထည့်သွင်းတိုက်ခိုက်မှု"
+  },
+  {
+    "confidence": "high",
+    "cwe": "CWE-295",
+    "fix_en": "requests.get(url, verify=True)  # default; never False in production",
+    "id": "MS-TLS-001",
+    "languages": [
+      "python"
+    ],
+    "name_en": "Insecure TLS (verify=False)",
+    "patterns": [
+      "verify\\s*=\\s*False",
+      "CERT_NONE",
+      "check_hostname\\s*=\\s*False"
+    ],
+    "remediation_my": "verify=True (ပုံသေ) ထားပါ။ လက်မှတ်ပြဿနာရှိရင် လက်မှတ်ကို ပြင်ပါ၊ စစ်ဆေးမှုကို မပိတ်ပါနဲ့။",
+    "risk_my": "verify=False ထားရင် TLS လက်မှတ်ကို မစစ်တော့တဲ့အတွက် man-in-the-middle တိုက်ခိုက်မှုကို ခံနိုင်ရည်မရှိတော့ပါဘူး။ တိုက်ခိုက်သူဟာ အချက်အလက်တွေကို ကြားဖြတ်ဖတ်နိုင်ပါတယ်။",
+    "severity": "medium",
+    "title_my": "TLS စစ်ဆေးမှု ပိတ်ထားခြင်း (verify=False)"
+  },
+  {
+    "confidence": "medium",
+    "cwe": "CWE-489",
+    "fix_en": "app.run(debug=False)  # or FLASK_ENV=production",
+    "id": "MS-DEBUG-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "Debug mode enabled in production",
+    "patterns": [
+      "debug\\s*=\\s*True",
+      "app\\.run\\s*\\([^)]*debug\\s*=\\s*True",
+      "DEBUG\\s*=\\s*True"
+    ],
+    "remediation_my": "Production မှာ debug=False ထားပါ။ Debug ကို development ပတ်ဝန်းကျင်မှာသာ ဖွင့်ပါ။",
+    "risk_my": "Debug mode ဖွင့်ထားရင် အမှားစာမျက်နှာမှာ ကုဒ်နဲ့ အတွင်းပိုင်း အချက်အလက်တွေ ပေါ်ပြီး တိုက်ခိုက်သူဟာ interactive debugger ကနေ ကုဒ် run နိုင်ပါတယ်။",
+    "severity": "medium",
+    "title_my": "Production မှာ debug mode ဖွင့်ထားခြင်း"
+  },
+  {
+    "confidence": "high",
+    "cwe": "CWE-916",
+    "fix_en": "hashlib.pbkdf2_hmac(\"sha256\", password.encode(), salt, 600_000)",
+    "id": "MS-HASH-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "Weak password hashing (MD5 / SHA1 for passwords)",
+    "patterns": [
+      "hashlib\\.(md5|sha1)\\s*\\([^)]*password",
+      "hashlib\\.(md5|sha1)\\s*\\([^)]*passwd",
+      "(md5|sha1)\\s*\\([^)]*password"
+    ],
+    "remediation_my": "bcrypt, argon2, ဒါမှမဟုတ် PBKDF2 (iteration များများ) သုံးပါ။",
+    "risk_my": "MD5/SHA1 နဲ့ စကားဝှက်ကို hash လုပ်ထားရင် တိုက်ခိုက်သူဟာ ဒေတာဘေ့စ် ပေါက်ကြားတဲ့အခါ စကားဝှက်ကို မြန်မြန်ဆန်ဆန် ပြန်ဖော်နိုင်ပါတယ်။",
+    "severity": "medium",
+    "title_my": "စကားဝှက် hash အားနည်းခြင်း (MD5 / SHA1)"
+  },
+  {
+    "confidence": "medium",
+    "cwe": "CWE-338",
+    "fix_en": "import secrets\ntoken = secrets.token_urlsafe(32)",
+    "id": "MS-RAND-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "Weak random for secrets (random module)",
+    "patterns": [
+      "random\\.(random|randint|choice|randrange|choices)\\s*\\(",
+      "Math\\.random\\s*\\(\\s*\\)"
+    ],
+    "remediation_my": "secrets module သုံးပါ။ Python မှာ secrets.token_urlsafe()၊ JavaScript မှာ crypto.getRandomValues() သုံးပါ။",
+    "risk_my": "random module ဟာ ခန့်မှန်းနိုင်တဲ့ pseudo-random ဖြစ်တဲ့အတွက် တိုက်ခိုက်သူဟာ token ဒါမှမဟုတ် စကားဝှက်ကို ခန့်မှန်းနိုင်ပါတယ်။",
+    "severity": "medium",
+    "title_my": "လျှို့ဝှက်တန်ဖိုးအတွက် အားနည်းတဲ့ random"
+  },
+  {
+    "confidence": "medium",
+    "cwe": "CWE-918",
+    "fix_en": "parsed = urlparse(url)\nassert parsed.hostname in ALLOWED_HOSTS  # and block private IPs",
+    "id": "MS-SSRF-001",
+    "languages": [
+      "python",
+      "javascript"
+    ],
+    "name_en": "SSRF — user-controlled URL in server request",
+    "patterns": [
+      "(requests|httpx)\\.(get|post|request)\\s*\\(\\s*(f[\"']|[^\"')]*\\+|\\b(url|user_url|target_url)\\b)",
+      "fetch\\s*\\(\\s*(user_url|url|target_url)\\b",
+      "urllib\\.request\\.urlopen\\s*\\(\\s*(f[\"']|[^\"')]*\\+|\\b(url|user_url)\\b)"
+    ],
+    "remediation_my": "URL ကို allowlist နဲ့ စစ်ပါ။ ပုဂ္ဂလိက IP (127.0.0.1, 169.254.169.254) တွေကို ပိတ်ပါ။",
+    "risk_my": "အသုံးပြုသူပေးတဲ့ URL ကို server က တိုက်ရိုက်ခေါ်တဲ့အတွက် တိုက်ခိုက်သူဟာ အတွင်းပိုင်းဝန်ဆောင်မှု (metadata endpoint, localhost) ကို ခေါ်ယူနိုင်ပါတယ်။",
+    "severity": "high",
+    "title_my": "Server-Side Request Forgery (SSRF) — ဆာဗာက အသုံးပြုသူပေးတဲ့ URL ကို ခေါ်ယူမှု"
+  }
+]
